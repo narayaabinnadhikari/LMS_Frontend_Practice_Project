@@ -59,7 +59,7 @@ const  NavItems: React.FC<Props> = ({activeItem, isMobile}) => {
           </div>
             {NavItemsData &&
               NavItemsData.map((i, index) => (
-                <Link href="/" passHref>
+                <Link href="/" passHref key={index}>
                   <span className={`${
                       activeItem === index
                         ? " dark:text-[#37a49a] text-[crimson]"

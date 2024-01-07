@@ -42,7 +42,7 @@ const Hero: FC<Props> = (props) => {
           <br />
           <div className="1500px:w-[55%] 1100px:w-[78%] w-[90%] flex items-center">
             <Image
-              src={require("../../../public/profile3.png")}
+              src={require("../../../public/fox1.png")}
               alt=""
               className="rounded-full"
             />

@@ -1,16 +1,23 @@
 "use client";
 import Link from "next/link";
 import React, { FC, useState } from "react";
-import NavItems from "../utils/NavItems";
 import { ThemeSwitcher } from "../utils/ThemeSwitcher";
 import { HiOutlineMenuAlt3, HiOutlineUserCircle } from "react-icons/hi";
+import CustomModal from "../utils/CustomModal";
+import NavItems from "../utils/NavItems";
+import Login from "./Auth/Login";
+import SignUp from "./Auth/SignUp";
+import Verification from './Auth/Verification'
+
 type Props = {
   open: boolean;
   setOpen: (open: boolean) => void;
   activeItem: number;
+  route: string;
+  setRoute: (route: string) => void;
 };
 
-const Header: FC<Props> = ({activeItem, setOpen}) => {
+const Header: FC<Props> = ({activeItem, setOpen, route, open, setRoute}) => {
   const [active, setActive] = useState(false);
   const [openSidebar, setOpenSidebar] = useState(false);
 
@@ -59,23 +66,23 @@ const Header: FC<Props> = ({activeItem, setOpen}) => {
                   className="cursor-pointer text-black dark:text-white"
                   onClick={() => setOpenSidebar(true)}
                 />
-                </div>
-                <HiOutlineUserCircle
-                  size={25}
-                  className=" hidden 800px:block cursor-pointer text-black dark:text-white"
-                  onClick={() => setOpen(true)}
-                />
               </div>
+              <HiOutlineUserCircle
+                size={25}
+                className=" hidden 800px:block cursor-pointer text-black dark:text-white"
+                onClick={() => setOpen(true)}
+              />
             </div>
           </div>
-          {/* mobile sidebar */}
-          {openSidebar && (
-            <div
-              className="fixed w-full h-screen top-0 left-0 z-[99999] dark:bg-[unset] bg-[#00000024]"
-              onClick={handleClose}
-              id="screen"
-            >
-              <div className="w-[70%] fixed z-[9999999] h-screen bg-white dark:bg-slate-900 dark:bg-opacity-90 top-0 right-0">
+        </div>
+        {/* mobile sidebar */}
+        {openSidebar && (
+          <div
+            className="fixed w-full h-screen top-0 left-0 z-[99999] dark:bg-[unset] bg-[#00000024]"
+            onClick={handleClose}
+            id="screen"
+          >
+            <div className="w-[70%] fixed z-[9999999] h-screen bg-white dark:bg-slate-900 dark:bg-opacity-90 top-0 right-0">
               <NavItems activeItem={activeItem} isMobile={true} />
               <HiOutlineUserCircle
                 size={25}
@@ -88,10 +95,49 @@ const Header: FC<Props> = ({activeItem, setOpen}) => {
                 Copyright &copy; 2024 ELearning{" "}
               </p>
             </div>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
+      {route === "Login" && (
+        <>
+          {open && (
+            <CustomModal
+              open={open}
+              setOpen={setOpen}
+              setRoute={setRoute}
+              activeItem={activeItem}
+              component={Login}
+            />
+          )}
+        </>
+      )}
+      {route === "Sign-up" && (
+        <>
+          {open && (
+            <CustomModal
+              open={open}
+              setOpen={setOpen}
+              setRoute={setRoute}
+              activeItem={activeItem}
+              component={SignUp}
+            />
+          )}
+        </>
+      )}
+      {route === "Verification" && (
+        <>
+          {open && (
+            <CustomModal
+              open={open}
+              setOpen={setOpen}
+              setRoute={setRoute}
+              activeItem={activeItem}
+              component={Verification}
+            />
+          )}
+        </>
+      )}
+    </div>
   );
 };
 
