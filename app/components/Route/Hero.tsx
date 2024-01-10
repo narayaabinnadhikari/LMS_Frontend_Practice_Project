@@ -1,73 +1,81 @@
-import { FC } from "react";
+import React, { FC } from "react";
 import Link from "next/link";
 import Image from "next/image";
-
 import { BiSearch } from "react-icons/bi";
 
 type Props = {};
 
 const Hero: FC<Props> = (props) => {
   return (
-    <div className="w-full 1000px: flex items-center">
-      <div className="absolute top-[100px] 1000px:top-[unset] 1500px:h-[700px] 1500px:w-[700px] 1100px:h-[600px] 1100px:w-[600px] h-[50vh] w-[50vh] hero_animation rounded-full">
-        <div className="1000px:w-[40%] flex 1000px:min-h-screen items-center justify-end pt-[70px] 1000px:pt-[0] z-10">
-          <Image
-            src={require("../../../public/ladyatadesk.png")}
-            alt=""
-            className="object-contain 1100px:max-w-[90%] w-[90%] 1500px:max-w-[85%] h-auto z-[10]"
-          />
+    <div className={`container mx-auto mt-8`}>
+      <div className="grid grid-cols-1 1000px:grid-cols-2 md:gap-4">
+        <div className="relative  ml-20">
+          <div className="absolute inset-0">
+            <Image
+              src={require("../../../public/ladyatadesk.png")}
+              alt=""
+              className="w-[500px] h-[500px] object-cover rounded-full"
+            />
+          </div>
         </div>
-        <div className="1000px:w-[40%] flex flex-col items-center 1000px:mt-0 text-center 1000px:text-left mt-[150px]">
-          <h2 className="dark:text-white text-[#000000c7] text-[30px] px-3 w-full 1000px:text-[70px] font-[600] font-Josefin py-2 1000px:leading-[75px] 1500px:w-[]">
+        <div className="p-4 sm:flex sm:flex-col flex flex-col">
+          <h1 className="text-3xl 1000px:text-5xl font-bold m-4 text-black dark:text-white w-[60%]">
             Improve Your Online Learning Experience Instantly
-          </h2>
+          </h1>
           <br />
-          <p className="dark:text-[#edfff4] text-[#000000ac] font-Josefin font-[600] text-[18px] 1500px:!w-[55%] 1100px:!w-[78%]">
-            We have 400+ Online courses & 23000+ Online registered student. Find
+          <p className="dark:text-gray-100 text-[#000000b3] w-[60%] m-4">
+            We have 40k+ Online courses & 23000+ Online registered student. Find
             your desired Courses from them.
           </p>
           <br />
-          <br />
-          <div className="1500px:w-[55%] 1100px:w-[78%] w-[90%] h-[50px] bg-transparent relative">
+          <div className="flex m-4 w-[60%]">
             <input
-              type="search"
+              type="text"
               placeholder="Search Courses..."
-              className="bg-transparent border dark:border-none dark:bg-[#575757] dark:placeholder:text-[#ffffffdd] rounded-[5px] p-2 w-full h-full outline-none text-[#0000004e] dark:text-[#ffffffe6] text-[20px] font-[500] font-Josefin "
+              className=" w-full dark:bg-slate-200 dark:text-black bg-gray-500 text-white text-lg px-4 py-2 border rounded-md relative"
             />
-            <div className="absolute flex items-center w-[50px] cursor-pointer h-[50px] right-0 top-0 bg-[#39c1f3] rounded-r-[5px]">
-              <BiSearch className='text-white' size={30} />
-            </div>
+            <span className="relative right-8 top-2">
+              <BiSearch
+                className="text-white text-lg dark:text-black"
+                size={28}
+              />
+            </span>
           </div>
           <br />
-          <br />
-          <div className="1500px:w-[55%] 1100px:w-[78%] w-[90%] flex items-center">
+          <div className="flex items-center w-[60%] m-4">
             <Image
               src={require("../../../public/fox1.png")}
               alt=""
+              width={40}
               className="rounded-full"
             />
             <Image
               src={require("../../../public/profile2.png")}
               alt=""
+              width={40}
               className="rounded-full ml-[-20px]"
             />
             <Image
               src={require("../../../public/profile1.png")}
               alt=""
+              width={40}
               className="rounded-full  ml-[-20px]"
             />
-            <p className="font-Josefin dark:text-[#edfff4] text-[#000000b3] 1000px:pl-3 text-[18px] font-[600]">
-              {" "}
+            <p className="font-Josefin dark:text-white text-[#000000b3] 1000px:pl-3 text-[18px] font-[600]">
               500K+ People already trusted us.
-          <Link href="/courses" className="dark:text-[#46e356] text-[crimson]">
-            View Courses
-          </Link>
+              <br />
+              <Link
+                href="/courses"
+                className="dark:text-[#46e356] text-[crimson]"
+              >
+                View Courses
+              </Link>
             </p>
           </div>
         </div>
       </div>
     </div>
   );
-}
+};
 
 export default Hero;
