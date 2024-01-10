@@ -1,38 +1,38 @@
-import Link from 'next/link';
-import React from 'react'
+import Link from "next/link";
+import React from "react";
 
 export const NavItemsData = [
   {
     name: "Home",
-    url: '/',
+    url: "/",
   },
   {
     name: "Courses",
-    url: '/courses',
+    url: "/courses",
   },
   {
     name: "About",
-    url: '/about',
+    url: "/about",
   },
   {
     name: "Policy",
-    url: '/policy',
+    url: "/policy",
   },
   {
     name: "FAQ",
-    url: '/faq',
+    url: "/faq",
   },
-]
+];
 
 type Props = {
-  activeItem : number;
+  activeItem: number;
   isMobile: boolean;
-}
+};
 
-const  NavItems: React.FC<Props> = ({activeItem, isMobile}) => {
+const NavItems: React.FC<Props> = ({ activeItem, isMobile }) => {
   return (
     <>
-      <div className="hidden 800px:flex">
+      <div className="hidden  800px:flex">
         {NavItemsData &&
           NavItemsData.map((i, index) => (
             <Link href={`${i.url}`} key={index} passHref>
@@ -50,28 +50,38 @@ const  NavItems: React.FC<Props> = ({activeItem, isMobile}) => {
       </div>
       {isMobile && (
         <div className="800px:hidden mt-5">
-          <div className='w-full text-center py-6'>
-            <Link href={'/'} passHref >
-              <span className={`text-[25px] font-Poppins font-[500] text-black dark:text-white`}>
-                      ELearning
-                    </span>
+          <div className="w-full text-center py-6">
+            <Link href={"/"} passHref>
+              <span
+                className={`text-[25px] font-Poppins font-[500] text-black dark:text-white`}
+              >
+                ELearning
+              </span>
             </Link>
           </div>
-            {NavItemsData &&
-              NavItemsData.map((i, index) => (
-                <Link href="/" passHref key={index}>
-                  <span className={`${
-                      activeItem === index
-                        ? " dark:text-[#37a49a] text-[crimson]"
-                        : "dark:text-white text-black"
-                    } text-[18px] px-6 font-Poppins font-[400]`}
-                  >{i.name}</span>
-                </Link>
-              ))}
-          </div>
+          {NavItemsData &&
+            NavItemsData.map((i, index) => (
+              <Link
+                href="/"
+                passHref
+                key={index}
+                className="flex flex-col my-2 text-3xl "
+              >
+                <span
+                  className={`${
+                    activeItem === index
+                      ? " dark:text-[#37a49a] text-[crimson] "
+                      : "dark:text-white text-black"
+                  } text-[18px] px-6 font-Poppins font-[400]`}
+                >
+                  {i.name}
+                </span>
+              </Link>
+            ))}
+        </div>
       )}
     </>
   );
-}
+};
 
-export default NavItems
+export default NavItems;
