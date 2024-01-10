@@ -1,13 +1,20 @@
 "use client";
+
 import Link from "next/link";
-import React, { FC, useState } from "react";
+import React, { FC, useEffect, useState } from "react";
 import { ThemeSwitcher } from "../utils/ThemeSwitcher";
 import { HiOutlineMenuAlt3, HiOutlineUserCircle } from "react-icons/hi";
 import CustomModal from "../utils/CustomModal";
 import NavItems from "../utils/NavItems";
 import Login from "./Auth/Login";
 import SignUp from "./Auth/SignUp";
-import Verification from './Auth/Verification'
+import Verification from "./Auth/Verification";
+import { useSelector } from "react-redux";
+import Image from "next/image";
+import avatar from "../../public/justadog.jpg";
+import { useSession } from "next-auth/react";
+import { useLogOutQuery, useSocialAuthMutation } from "@/redux/features/auth/authApi";
+import toast from "react-hot-toast";
 
 type Props = {
   open: boolean;
@@ -17,12 +24,38 @@ type Props = {
   setRoute: (route: string) => void;
 };
 
-const Header: FC<Props> = ({activeItem, setOpen, route, open, setRoute}) => {
+const Header: FC<Props> = ({ activeItem, setOpen, route, open, setRoute }) => {
   const [active, setActive] = useState(false);
   const [openSidebar, setOpenSidebar] = useState(false);
+  const { user } = useSelector((state: any) => state.auth);
+  const { data } = useSession();
+  const [socialAuth, { isSuccess, error }] = useSocialAuthMutation();
 
-  if(typeof window !== 'undefined'){
-    window.addEventListener("scroll", ()=> {
+   const [logout, setLogout] = useState(false);
+   const {} = useLogOutQuery(undefined, {
+     skip: !logout ? true : false,
+   });
+
+  useEffect(() => {
+    if (!user) {
+      if (data) {
+        socialAuth({
+          email: data?.user?.email,
+          name: data?.user?.name,
+          avatar: data?.user?.image,
+        });
+      }
+      if (data === null || isSuccess) {
+        toast.success("Login Successfull");
+      }
+      if (data === null){
+        setLogout(true);
+      }
+    }
+  }, [data, user]);
+
+  if (typeof window !== "undefined") {
+    window.addEventListener("scroll", () => {
       if (window.scrollY > 80) {
         setActive(true);
       } else {
@@ -31,11 +64,11 @@ const Header: FC<Props> = ({activeItem, setOpen, route, open, setRoute}) => {
     });
   }
 
-  const handleClose = (e:any) => {
-    if(e.target.id === 'screen'){
+  const handleClose = (e: any) => {
+    if (e.target.id === "screen") {
       setOpenSidebar(false);
     }
-  }
+  };
 
   return (
     <div className="w-full relative">
@@ -67,11 +100,24 @@ const Header: FC<Props> = ({activeItem, setOpen, route, open, setRoute}) => {
                   onClick={() => setOpenSidebar(true)}
                 />
               </div>
-              <HiOutlineUserCircle
-                size={25}
-                className=" hidden 800px:block cursor-pointer text-black dark:text-white"
-                onClick={() => setOpen(true)}
-              />
+              {user ? (
+                <Link href={"/profile"}>
+                  <Image
+                    src={user.avatar ? user.avatar.url : avatar}
+                    alt=""
+                    width={30}
+                    height={30}
+                    className="w-8 h-8 fill-slate-500 rounded-full cursor-pointer"
+                    style={{border: activeItem === 5 ? "2px solid #37a39a" : 'none'}}
+                  />
+                </Link>
+              ) : (
+                <HiOutlineUserCircle
+                  size={25}
+                  className=" hidden 800px:block cursor-pointer text-black dark:text-white"
+                  onClick={() => setOpen(true)}
+                />
+              )}
             </div>
           </div>
         </div>
