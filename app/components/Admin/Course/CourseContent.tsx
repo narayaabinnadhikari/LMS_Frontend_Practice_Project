@@ -225,6 +225,20 @@ const CourseContent: FC<Props> = ({
                       />
                     </div>
                     <div className="mb-3">
+                      <label className={styles.label}>Video Length (in minutes)</label>
+                      <input
+                        type="number"
+                        placeholder="34"
+                        className={`${styles.input}`}
+                        value={item.videoLength}
+                        onChange={(e) => {
+                          const updatedData = [...courseContentData];
+                          updatedData[index].videoLength = e.target.value;
+                          setCourseContentData(updatedData);
+                        }}
+                      />
+                    </div>
+                    <div className="mb-3">
                       <label className={`${styles.label}`}>
                         Video Description
                       </label>
@@ -243,7 +257,7 @@ const CourseContent: FC<Props> = ({
                       <br />
                     </div>
                     {item?.links.map((link: any, linkIndex: number) => (
-                      <div className="mb-3 block"> 
+                      <div className="mb-3 block">
                         <div className="w-full flex items-center justify-between">
                           <label className={styles.label}>
                             Link {linkIndex + 1}

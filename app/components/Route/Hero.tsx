@@ -9,7 +9,7 @@ const Hero: FC<Props> = (props) => {
   return (
     <div className={`container mx-auto mt-8`}>
       <div className="grid grid-cols-1 1000px:grid-cols-2 md:gap-4">
-        <div className="relative  ml-20">
+        <div className="relative hidden 1100px:block  ml-20">
           <div className="absolute inset-0">
             <Image
               src={require("../../../public/ladyatadesk.png")}

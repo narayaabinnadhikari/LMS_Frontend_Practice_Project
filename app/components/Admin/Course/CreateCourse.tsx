@@ -34,6 +34,7 @@ const CreateCourse = (props: Props) => {
     estimatedPrice: "",
     tags: "",
     level: "",
+    categories: '',
     demoUrl: "",
     thumbnail: "",
   });
@@ -45,6 +46,7 @@ const CreateCourse = (props: Props) => {
       title: "",
       description: "",
       videoSection: "Untitled Section",
+      videoLength: "",
       links: [{ title: "", url: "" }],
       suggestion: "",
     },
@@ -60,12 +62,13 @@ const CreateCourse = (props: Props) => {
     const formattedPrerequisites = prerequisites.map((prerequisite) => ({
       title: prerequisite.title,
     }));
-    // Format coursecontent array
+    // Format course content array
     const formattedCOurseContentData = courseContentData.map(
       (courseContent) => ({
         videoUrl: courseContent.videoUrl,
         title: courseContent.title,
         description: courseContent.description,
+        videoLenght: courseContent.videoLength,
         videoSection: courseContent.videoSection,
         links: courseContent.links.map((link) => ({
           title: link.title,
